@@ -1,0 +1,406 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE DESIGN E TEMAS (ACESSIBILIDADE)
+   ========================================================================== */
+:root {
+    --bg-principal: #f8fafc;
+    --bg-card: #ffffff;
+    --texto-principal: #0f172a;
+    --texto-suave: #334155;
+    --cor-primaria: #1e40af;
+    --cor-primaria-hover: #1e3a8a;
+    --cor-alerta: #991b1b;
+    --cor-alerta-bg: #fef2f2;
+    --cor-sucesso: #166534;
+    --cor-sucesso-bg: #f0fdf4;
+    --borda-cor: #cbd5e1;
+    --foco-visivel: #2563eb;
+    
+    --tamanho-fonte-base: 20px;
+    --espacamento-base: 1rem;
+    --raio-borda: 12px;
+    --sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Alternância de Tamanho de Fonte e Alto Contraste via CSS Puro */
+#toggle-fonte-grande:checked ~ body {
+    --tamanho-fonte-base: 24px;
+}
+
+#toggle-alto-contraste:checked ~ body {
+    --bg-principal: #000000;
+    --bg-card: #121212;
+    --texto-principal: #ffffff;
+    --texto-suave: #e2e8f0;
+    --cor-primaria: #fbbf24;
+    --cor-primaria-hover: #f59e0b;
+    --cor-alerta: #fca5a5;
+    --cor-alerta-bg: #450a0a;
+    --cor-sucesso: #86efac;
+    --cor-sucesso-bg: #052e16;
+    --borda-cor: #ffffff;
+    --foco-visivel: #ffff00;
+}
+
+/* Reset e Estilos Globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: var(--tamanho-fonte-base);
+    line-height: 1.6;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    padding-bottom: 3rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Foco de Teclado Visível para Acessibilidade */
+:focus-visible {
+    outline: 4px solid var(--foco-visivel) !important;
+    outline-offset: 3px !important;
+}
+
+/* Esconde os checkboxes de controle mantendo acessibilidade */
+.input-controle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E CONTROLES DE ACESSIBILIDADE
+   ========================================================================== */
+header {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-bottom: 4px solid var(--borda-cor);
+}
+
+#toggle-alto-contraste:checked ~ body header {
+    color: #000000;
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+}
+
+header p {
+    font-size: 1.2rem;
+}
+
+.barra-acessibilidade {
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--borda-cor);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--sombra);
+}
+
+.btn-acessibilidade {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    border: 2px solid var(--borda-cor);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    min-height: 48px;
+    user-select: none;
+}
+
+.btn-acessibilidade:hover {
+    border-color: var(--cor-primaria);
+}
+
+#toggle-fonte-grande:checked ~ body .btn-fonte-ativa,
+#toggle-alto-contraste:checked ~ body .btn-contraste-ativo {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    border-color: var(--cor-primaria);
+}
+
+#toggle-alto-contraste:checked ~ body .btn-fonte-ativa,
+#toggle-alto-contraste:checked ~ body .btn-contraste-ativo {
+    color: #000000;
+}
+
+/* ==========================================================================
+   3. ESTRUTURA PRINCIPAL E NAVEGAÇÃO RÁPIDA
+   ========================================================================== */
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.menu-rapido {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    border: 2px solid var(--borda-cor);
+    margin-bottom: 2rem;
+}
+
+.menu-rapido h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.menu-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    list-style: none;
+}
+
+.menu-links a {
+    display: block;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    text-decoration: none;
+    padding: 1rem;
+    border-radius: var(--raio-borda);
+    border: 2px solid var(--borda-cor);
+    text-align: center;
+    font-weight: bold;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-links a:hover {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+#toggle-alto-contraste:checked ~ body .menu-links a:hover {
+    color: #000000;
+}
+
+/* ==========================================================================
+   4. SEÇÕES E CARTÕES DE DICAS
+   ========================================================================== */
+.secao-dicas {
+    margin-bottom: 3rem;
+    scroll-margin-top: 5rem;
+}
+
+.titulo-secao {
+    font-size: 1.6rem;
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--borda-cor);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-icone {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    color: var(--texto-suave);
+    margin-bottom: 1rem;
+}
+
+.caixa-atencao {
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: auto;
+    font-size: 0.95rem;
+}
+
+.caixa-perigo {
+    background-color: var(--cor-alerta-bg);
+    border-left: 6px solid var(--cor-alerta);
+    color: var(--texto-principal);
+}
+
+.caixa-segura {
+    background-color: var(--cor-sucesso-bg);
+    border-left: 6px solid var(--cor-sucesso);
+    color: var(--texto-principal);
+    margin-top: 0.5rem;
+}
+
+.caixa-atencao strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+}
+
+/* ==========================================================================
+   5. CHECKLIST INTERATIVO
+   ========================================================================== */
+.secao-checklist {
+    background-color: var(--bg-card);
+    border: 2px solid var(--borda-cor);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--borda-cor);
+    cursor: pointer;
+}
+
+.checklist-item:last-child {
+    border-bottom: none;
+}
+
+.checklist-checkbox {
+    width: 28px;
+    height: 28px;
+    margin-top: 4px;
+    cursor: pointer;
+    accent-color: var(--cor-primaria);
+}
+
+.checklist-label {
+    cursor: pointer;
+    flex: 1;
+}
+
+/* ==========================================================================
+   6. PERGUNTAS FREQUENTES (FAQ)
+   ========================================================================== */
+.faq-item {
+    background-color: var(--bg-card);
+    border: 2px solid var(--borda-cor);
+    border-radius: var(--raio-borda);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+summary {
+    padding: 1.2rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: var(--bg-principal);
+    list-style-position: inside;
+}
+
+summary:hover {
+    color: var(--cor-primaria);
+}
+
+.faq-conteudo {
+    padding: 1.2rem;
+    border-top: 1px solid var(--borda-cor);
+    color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   7. AJUDA E CONTATOS DE EMERGÊNCIA
+   ========================================================================== */
+.secao-emergencia {
+    background-color: var(--cor-alerta-bg);
+    border: 3px solid var(--cor-alerta);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.secao-emergencia h2 {
+    color: var(--cor-alerta);
+    margin-bottom: 1rem;
+}
+
+.cards-emergencia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.card-tel {
+    background-color: var(--bg-card);
+    border: 2px solid var(--borda-cor);
+    padding: 1rem;
+    border-radius: var(--raio-borda);
+    text-decoration: none;
+    color: var(--texto-principal);
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-tel .numero {
+    font-size: 1.6rem;
+    color: var(--cor-primaria);
+}
+
+/* ==========================================================================
+   8. RODAPÉ
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--borda-cor);
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
